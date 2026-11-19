@@ -223,6 +223,19 @@ a {
   .projects-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .project-featured {
+    grid-column: 1 / -1;
+  }
+}
+
+.project-label {
+  margin: 0 0 6px !important;
+  color: var(--accent) !important;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .project-card {
