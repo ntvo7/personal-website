@@ -280,6 +280,48 @@ a {
   margin-top: 16px;
   font-weight: 600;
   text-decoration: none;
+  color: var(--accent);
+}
+
+.project-card p.project-link {
+  margin: 20px 0 0;
+  flex-grow: 0;
+  color: var(--accent);
+}
+
+.project-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Makes the whole card clickable through the link in its title */
+.project-card:has(.card-link) {
+  position: relative;
+  cursor: pointer;
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.card-link:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* ---------- Contact & footer ---------- */
