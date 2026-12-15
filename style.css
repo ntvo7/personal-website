@@ -254,6 +254,65 @@ a {
   border-color: var(--accent);
 }
 
+/* App screenshots inside a project card: 4 across on wide screens, a sideways-scrolling row on phones. */
+.project-shots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-shots li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.project-shots a {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: #120c08; /* the app's own background, so screens of slightly different heights line up */
+}
+
+.project-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 1186;
+  object-fit: contain;
+}
+
+.project-shots a:hover,
+.project-shots a:focus-visible {
+  border-color: var(--accent);
+}
+
+.project-shots span {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .project-shots {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-right: -28px; /* let the row run to the card's edge, hinting it scrolls */
+    padding-right: 28px;
+  }
+
+  .project-shots li {
+    flex: 0 0 42%;
+    scroll-snap-align: start;
+  }
+}
+
 .project-icon {
   display: grid;
   place-items: center;
