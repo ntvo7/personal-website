@@ -11,8 +11,28 @@
   --shadow: 0 1px 2px rgba(62, 48, 40, 0.06), 0 8px 24px rgba(62, 48, 40, 0.08);
 }
 
+:root {
+  color-scheme: light;
+}
+
+/* Dark theme: chosen with the toggle (data-theme="dark"),
+   or the visitor's system setting when they haven't picked one. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1d1714;
+  --surface: #2a211c;
+  --text: #f1e7dc;
+  --muted: #c4b09e;
+  --border: #3d312a;
+  --accent: #e0835a;
+  --accent-hover: #ec9a75;
+  --accent-soft: #3a2a21;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #1d1714;
     --surface: #2a211c;
     --text: #f1e7dc;
@@ -101,6 +121,66 @@ a {
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ---------- Light / dark toggle ---------- */
+.theme-toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #fff;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle-thumb {
+  transform: translateX(24px);
+}
+
+.theme-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.theme-toggle .icon-moon,
+.theme-toggle[aria-checked="true"] .icon-sun {
+  display: none;
+}
+
+.theme-toggle[aria-checked="true"] .icon-moon {
+  display: block;
 }
 
 /* ---------- Hero ---------- */
@@ -403,7 +483,8 @@ a {
 
 /* ---------- Small screens ---------- */
 @media (max-width: 480px) {
-  .nav-links {
+  .nav-links,
+  .nav-right {
     gap: 16px;
   }
 
@@ -419,7 +500,8 @@ a {
   }
 
   .btn,
-  .project-card {
+  .project-card,
+  .theme-toggle-thumb {
     transition: none;
   }
 
